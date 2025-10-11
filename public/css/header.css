@@ -1,0 +1,416 @@
+/* =====================================================
+   Header & Navigation
+===================================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    min-height: var(--header-height);
+    height: auto;
+    overflow: visible;
+    transition:
+        background var(--transition-duration) ease,
+        box-shadow var(--transition-duration) ease;
+}
+
+.navbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 1.25rem;
+    overflow: visible;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-right: auto;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.logo img {
+    max-height: 40px;
+    width: auto;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.nav-links-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    overflow: visible;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: var(--text-color);
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.5rem 0.6rem;
+    position: relative;
+    transition:
+        color 180ms ease,
+        transform 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+    will-change: transform;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 240ms cubic-bezier(0.2, 0.9, 0.2, 1);
+    border-radius: 2px;
+    will-change: transform;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--accent);
+}
+
+.nav-link:hover::after,
+.nav-link:focus::after {
+    transform: scaleX(1);
+}
+
+.nav-link.active {
+    color: var(--accent);
+}
+
+.nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.nav-link:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 3px rgba(43, 43, 214, 0.14);
+    border-radius: 6px;
+}
+
+.theme-toggle {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition:
+        color 0.15s ease,
+        background 0.15s ease;
+    margin-left: 1.5rem;
+}
+
+.theme-toggle:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.theme-toggle .icon-sun {
+    display: none;
+}
+
+/* =====================================================
+   Hamburger Button
+===================================================== */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0.65rem;
+    z-index: 1300;
+    margin-left: auto;
+}
+
+.menu-toggle .hamburger {
+    width: 24px;
+    height: 2px;
+    background: var(--text-color);
+    border-radius: 2px;
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease,
+        background 0.3s ease;
+}
+
+header.nav-open .menu-toggle .hamburger:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+header.nav-open .menu-toggle .hamburger:nth-child(2) {
+    opacity: 0;
+}
+
+header.nav-open .menu-toggle .hamburger:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* =====================================================
+   Mobile Menu (≤768px)
+===================================================== */
+@media (max-width: 768px) {
+    /* ===== Header Structure ===== */
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1200;
+        overflow: visible;
+        background: var(--surface);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 1.25rem;
+    }
+
+    /* ===== Theme Toggle ===== */
+    .theme-toggle {
+        order: 2;
+        margin-left: 1rem;
+        margin-right: 0.75rem;
+        flex-shrink: 0;
+    }
+
+    /* ===== Hamburger Menu Button ===== */
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        padding: 0.65rem;
+        margin-left: auto;
+        margin-right: 0;
+        z-index: 1300;
+        position: relative;
+    }
+
+    .menu-toggle .hamburger {
+        width: 24px;
+        height: 2px;
+        background: var(--text-color);
+        border-radius: 2px;
+        transition:
+            transform 0.3s ease,
+            opacity 0.3s ease,
+            background 0.3s ease;
+    }
+
+    header.nav-open .menu-toggle .hamburger:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    header.nav-open .menu-toggle .hamburger:nth-child(2) {
+        opacity: 0;
+    }
+
+    header.nav-open .menu-toggle .hamburger:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* ===== Navigation Panel ===== */
+    .nav-links-wrapper {
+        position: fixed;
+        top: var(--header-height, 60px);
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem;
+        gap: 0.75rem;
+        background: var(--surface);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease,
+            visibility 0.3s ease;
+        max-height: calc(100vh - var(--header-height, 60px));
+        overflow-y: auto;
+        z-index: 1100;
+        text-align: center;
+    }
+
+    header.nav-open .nav-links-wrapper {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        animation: dropdownFade 0.3s ease forwards;
+    }
+
+    @keyframes dropdownFade {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .nav-link {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        font-size: 1.05rem;
+        border-bottom: 1px solid var(--border);
+        text-align: center;
+    }
+
+    .nav-link:last-child {
+        border-bottom: none;
+    }
+
+    /* ===== Background Overlay When Open ===== */
+    header.nav-open::before {
+        content: "";
+        position: fixed;
+        top: var(--header-height, 60px);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(2px);
+        z-index: 1000;
+    }
+
+    /* ===== Prevent Body Scroll When Menu Open ===== */
+    body.nav-open {
+        overflow: hidden;
+        height: 100vh;
+    }
+
+    /* ===== Prevent Overlap of Hero Section ===== */
+    main {
+        padding-top: var(--header-height, 70px);
+    }
+}
+
+/* =====================================================
+   Desktop Layout (≥992px)
+===================================================== */
+@media (min-width: 992px) {
+    .logo {
+        margin-right: auto;
+    }
+
+    .nav-links-wrapper {
+        display: flex;
+        align-items: center;
+        margin: 0 auto;
+        gap: 2rem;
+        overflow: visible;
+    }
+
+    .theme-toggle {
+        margin-left: auto;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+}
+
+/* =====================================================
+   🧩 Header Scroll Fix (Desktop)
+===================================================== */
+@media (min-width: 992px) {
+    .nav-links-wrapper {
+        overflow: visible !important;
+        max-height: none !important;
+    }
+
+    header,
+    .navbar {
+        overflow: visible !important;
+    }
+}
+
+/* =====================================================
+   Dark Mode
+===================================================== */
+body.dark-mode header {
+    background: var(--surface);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .menu-toggle .hamburger {
+    background: var(--text-color);
+}
+
+body.dark-mode .nav-link {
+    color: #aebed8;
+}
+
+body.dark-mode .theme-toggle {
+    color: var(--text-color);
+}
+
+body.dark-mode .theme-toggle .icon-moon {
+    display: none;
+}
+
+body.dark-mode .theme-toggle .icon-sun {
+    display: inline-block;
+}
+
+body.dark-mode .nav-links-wrapper {
+    background: var(--surface);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+}

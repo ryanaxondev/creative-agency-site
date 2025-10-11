@@ -1,0 +1,23 @@
+# Ignore dependencies and generated content
+node_modules/
+uploads/
+logs/
+dist/
+coverage/
+public/
+
+# Ignore environment and system files
+.env
+.DS_Store
+
+# Ignore editor and build config files
+.vscode/
+.idea/
+
+# Ignore JSON and Markdown files
+*.json
+*.md
+
+# Ignore temporary and cache files
+*.log
+*.tmp

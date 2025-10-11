@@ -1,0 +1,6 @@
+{
+    "watch": ["server.js", "routes", "utils", "config", ".env"],
+    "ignore": ["public/*", "uploads/*", "logs/*", "node_modules/*"],
+    "ext": "js,json,env",
+    "delay": "500"
+}

@@ -1,0 +1,116 @@
+/* =====================================================
+   FORM UI ENHANCEMENTS (Errors + Toast Notifications)
+   ===================================================== */
+
+/* ---------- Input Error State ---------- */
+.input-error {
+    border: 1px solid #ef4444 !important;
+    background-color: rgba(239, 68, 68, 0.05);
+    transition:
+        border var(--transition-duration) ease,
+        background-color var(--transition-duration) ease;
+}
+
+.error-message {
+    font-size: 0.85rem;
+    color: #ef4444;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+/* ---------- Toast Notifications ---------- */
+.toast-message {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    padding: 0.75rem 1.25rem;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.35s ease;
+    z-index: 9999;
+}
+
+/* Toast visible state */
+.toast-message.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+/* ---------- Toast Types ---------- */
+.toast-message.success {
+    border-color: #22c55e;
+    background: #ecfdf5;
+    color: #166534;
+}
+
+.toast-message.error {
+    border-color: #ef4444;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.toast-message.info {
+    border-color: var(--accent-2);
+    background: #eff6ff;
+    color: var(--accent-dark);
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   DARK MODE ENHANCEMENTS
+   ===================================================== */
+body.dark-mode .toast-message {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text-color);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .toast-message.success {
+    border-color: #16a34a;
+    background: #0f2416;
+    color: #4ade80;
+}
+
+body.dark-mode .toast-message.error {
+    border-color: #b91c1c;
+    background: #1a0d0d;
+    color: #fca5a5;
+}
+
+body.dark-mode .toast-message.info {
+    border-color: var(--accent-2);
+    background: #0b1326;
+    color: #93c5fd;
+}
+
+body.dark-mode .input-error {
+    border-color: #f87171 !important;
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+body.dark-mode .error-message {
+    color: #fca5a5;
+}

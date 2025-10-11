@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <!-- SEO Meta Tags -->
+        <meta
+            name="description"
+            content="Creative Agency - We provide modern design, development, and branding services to grow your business."
+        />
+        <meta
+            name="keywords"
+            content="Creative Agency, Web Design, Branding, Portfolio, Services"
+        />
+        <meta name="author" content="Creative Agency" />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://creativeagency.com/" />
+
+        <!-- Open Graph for social media -->
+        <meta property="og:title" content="Creative Agency" />
+        <meta
+            property="og:description"
+            content="We provide modern design, development, and branding services to grow your business."
+        />
+        <meta property="og:image" content="./img/img.jpg" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://creativeagency.com" />
+
+        <!-- Theme color for mobile browsers -->
+        <meta name="theme-color" content="#ffffff" />
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Font Awesome -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        />
+
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="./css/style.css" />
+        <link rel="stylesheet" href="./css/header.css" />
+        <link rel="stylesheet" href="./css/form-ui.css" />
+
+        <!-- Custom JS -->
+        <script src="./js/header.js" defer></script>
+        <script src="./js/main.js" defer></script>
+
+        <title>Creative Agency | Design & Branding</title>
+    </head>
+    <body>
+        <!-- =====================================================
+     HEADER & NAVIGATION
+===================================================== -->
+        <header role="banner">
+            <nav id="main-nav" class="navbar" role="navigation" aria-label="Main navigation">
+                <!-- Logo -->
+                <a href="/" class="logo" aria-label="Creative Agency Home">
+                    <picture>
+                        <source
+                            srcset="./img/logo-dark.webp"
+                            type="image/webp"
+                            media="(prefers-color-scheme: dark)"
+                        />
+                        <source srcset="./img/logo-dark.png" media="(prefers-color-scheme: dark)" />
+                        <source
+                            srcset="./img/logo-light.webp"
+                            type="image/webp"
+                            media="(prefers-color-scheme: light)"
+                        />
+                        <img src="./img/logo-light.png" alt="Creative Agency Logo" />
+                    </picture>
+                    <span class="brand-name">Creative<span>Agency</span></span>
+                </a>
+
+                <!-- Navigation Links (Desktop & Mobile) -->
+                <div class="nav-links-wrapper">
+                    <ul class="nav-links" role="menubar">
+                        <li>
+                            <a href="/" class="nav-link active" aria-current="page" role="menuitem"
+                                >Home</a
+                            >
+                        </li>
+                        <li><a href="#services" class="nav-link" role="menuitem">Services</a></li>
+                        <li><a href="#portfolio" class="nav-link" role="menuitem">Portfolio</a></li>
+                        <li><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Theme Toggle-->
+                <button
+                    class="theme-toggle"
+                    aria-label="Switch color theme"
+                    aria-pressed="false"
+                    title="Toggle theme"
+                >
+                    <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
+                    <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+                    <span class="sr-only">Toggle theme</span>
+                </button>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <button
+                    class="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="main-nav"
+                >
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main -->
+        <main id="main-content">
+            <h1 class="visually-hidden">Creative Agency - Design & Branding</h1>
+
+            <!-- Contact Section -->
+            <section id="contact" aria-labelledby="contact-heading">
+                <div class="contact-container">
+                    <!-- Contact Left -->
+                    <div class="contact-left">
+                        <h2 id="contact-heading">Let’s work together.</h2>
+                        <p>
+                            Or reach us directly via
+                            <a href="mailto:info@creativeagency.com">info@creativeagency.com</a>
+                        </p>
+
+                        <!-- Contact Form -->
+                        <p id="contact-form-desc" class="sr-only">
+                            We only use the information you provide to respond to your inquiry.
+                            Attachments accepted in common document and image formats.
+                        </p>
+
+                        <form
+                            id="contact-form"
+                            class="contact-form"
+                            action="/submit-form"
+                            method="POST"
+                            enctype="multipart/form-data"
+                            novalidate
+                            aria-describedby="contact-form-desc"
+                        >
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName" class="sr-only">First Name</label>
+                                    <input
+                                        type="text"
+                                        id="firstName"
+                                        name="firstName"
+                                        placeholder="First name"
+                                        required
+                                        autocomplete="given-name"
+                                    />
+                                    <i class="fa-regular fa-id-card" aria-hidden="true"></i>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="lastName" class="sr-only">Last Name</label>
+                                    <input
+                                        type="text"
+                                        id="lastName"
+                                        name="lastName"
+                                        placeholder="Last name"
+                                        required
+                                        autocomplete="family-name"
+                                    />
+                                    <i class="fa-regular fa-id-card" aria-hidden="true"></i>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="sr-only">Email Address</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="Email"
+                                    required
+                                    autocomplete="email"
+                                />
+                                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message" class="sr-only">Message Content</label>
+                                <textarea
+                                    id="message"
+                                    name="message"
+                                    rows="5"
+                                    placeholder="Message"
+                                    required
+                                ></textarea>
+                                <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                            </div>
+
+                            <div class="form-actions">
+                                <input
+                                    type="file"
+                                    id="attachment-file-input"
+                                    name="attachment"
+                                    aria-label="File attachment for message"
+                                    hidden
+                                    accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+                                />
+                                <button
+                                    type="button"
+                                    class="btn-attach"
+                                    id="btn-attach"
+                                    aria-controls="attachment-file-input"
+                                >
+                                    <i class="fa-solid fa-paperclip" aria-hidden="true"></i>
+                                    <span id="attachment-text">Add attachment</span>
+                                </button>
+                                <span id="attachment-file-name" class="sr-only"
+                                    >No file selected</span
+                                >
+
+                                <button type="submit" class="btn-submit">Send message</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Contact Right -->
+                    <div class="contact-right">
+                        <div class="contact-image-wrapper">
+                            <picture>
+                                <source srcset="./img/img.webp" type="image/webp" />
+                                <img
+                                    src="./img/img.jpg"
+                                    alt="Illustration showing teamwork and communication"
+                                    class="main-image"
+                                    loading="lazy"
+                                    width="500"
+                                    height="400"
+                                />
+                            </picture>
+                        </div>
+                        <p class="response-text" role="status" aria-live="polite">
+                            We’ll get back to you within 24 hours
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer role="contentinfo">
+            <div class="container">
+                <p>
+                    &copy; <span id="current-year">2025</span> Creative Agency. All rights reserved.
+                </p>
+            </div>
+        </footer>
+    </body>
+</html>
